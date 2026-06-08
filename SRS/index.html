@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <div class="page-bg"></div>
+
+  <div class="container py-5">
+
+    <!-- Header -->
+    <div class="header-block text-center mb-5">
+      <div class="badge-pill mb-3">JavaScript DOM Project</div>
+      <h1 class="main-title">Student<br/><span>Registration</span></h1>
+      <p class="subtitle">Fill in the details below to register a new student</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card mb-5">
+      <form id="registrationForm" novalidate>
+
+        <div class="row g-4">
+
+          <!-- Full Name -->
+          <div class="col-md-6">
+            <div class="field-group">
+              <label for="fullName" class="field-label">Full Name</label>
+              <input type="text" id="fullName" class="field-input" placeholder="Enter your Full Name "/>
+              <span class="field-error" id="nameError"></span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <div class="field-group">
+              <label for="email" class="field-label">Email Address</label>
+              <input type="text" id="email" class="field-input" placeholder="Enter your Email Address"/>
+              <span class="field-error" id="emailError"></span>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="col-md-6">
+            <div class="field-group">
+              <label for="phone" class="field-label">Phone Number</label>
+              <input type="text" id="phone" class="field-input" placeholder="e.g. 0771234567"/>
+              <span class="field-error" id="phoneError"></span>
+            </div>
+          </div>
+
+          <!-- Course -->
+          <div class="col-md-6">
+            <div class="field-group">
+              <label for="course" class="field-label">Course Name</label>
+              <select id="course" class="field-input">
+                <option value="">-- Select a Course --</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Data Science">Data Science</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Mobile App Development">Mobile App Development</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+              </select>
+              <span class="field-error" id="courseError"></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hidden edit ID tracker -->
+        <input type="hidden" id="editId" value=""/>
+
+        <div class="mt-4 d-flex gap-3">
+          <button type="submit" class="btn-register" id="submitBtn">
+            <span id="submitText">Register Student</span>
+          </button>
+          <button type="button" class="btn-cancel" id="cancelBtn" style="display:none;" onclick="cancelEdit()">
+            Cancel Edit
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Students Table -->
+    <div id="tableSection" style="display:none;">
+      <div class="table-header d-flex justify-content-between align-items-center mb-3">
+        <h2 class="table-title">Registered Students</h2>
+        <span class="student-count" id="studentCount">0 students</span>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="students-table" id="studentsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Course</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Rows inserted by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
